@@ -53,7 +53,7 @@ const JobForm = ({ onAddJob, editJobs, onUpdateJob, onClearEdit }) => {
 
     return (
 
-        <div className="bg-white p-5 rounded-2xl shadow-md">
+        <div className="bg-white p-6 rounded-2xl shadow-lg max-w-2xl">
             <form onSubmit={handleSubmit} className="space-y-4">
 
                 <h2 className="text-xl font-semibold">
@@ -67,7 +67,7 @@ const JobForm = ({ onAddJob, editJobs, onUpdateJob, onClearEdit }) => {
                     placeholder="Company Name"
                     value={formCompany}
                     onChange={(e) => setFormCompany(e.target.value)}
-                    className="w-full border rounded px-3 py-2 outline-none focus:ring-2 focus:ring-blue-400"
+                    className="w-full border rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-500 outline-none"
                 />
 
                 <input
@@ -75,13 +75,13 @@ const JobForm = ({ onAddJob, editJobs, onUpdateJob, onClearEdit }) => {
                     placeholder="Role"
                     value={formRole}
                     onChange={(e) => setFormRole(e.target.value)}
-                    className="w-full border rounded px-3 py-2 outline-none focus:ring-2 focus:ring-blue-400"
+                    className="w-full border rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-500 outline-none"
                 />
 
                 <select
                     value={formSelect}
                     onChange={(e) => setFormSelect(e.target.value)}
-                    className="w-full border rounded px-3 py-2"
+                    className="w-full border cursor-pointer rounded px-3 py-2"
                 >
                     <option value="Applied">Applied</option>
                     <option value="Interview">Interview</option>
@@ -89,7 +89,7 @@ const JobForm = ({ onAddJob, editJobs, onUpdateJob, onClearEdit }) => {
                     <option value="Selected">Selected</option>
                 </select>
 
-                <button className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded w-full transition">
+                <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg w-full transition font-medium cursor-pointer">
                     {editJobs ? "Update Job" : "Add Job"}
                 </button>
 

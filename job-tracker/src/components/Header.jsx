@@ -2,7 +2,7 @@ import React from 'react'
 
 const Header = () => {
   return (
-    <div className='text-2xl font-bold text-center'>Job Application Tracker</div>
+    <div className='text-3xl font-bold text-gray-800'>Job Application Tracker</div>
   )
 }
 

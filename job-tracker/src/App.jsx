@@ -3,6 +3,9 @@ import './App.css'
 import Header from './components/Header'
 import JobForm from './components/JobForm'
 import JobList from './components/JobList'
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import AppSidebar from "@/components/AppSidebar"
+import StatCard from './components/StatCard'
 
 
 function App() {
@@ -51,41 +54,56 @@ function App() {
     setJobs([...jobs, newJob]);
   }
 
+  const totalJobs = jobs.length;
+  const appliedJobs = jobs.filter(job => job.status === "Applied").length;
+  const interviewJobs = jobs.filter(job => job.status === "Interview").length;
+  const rejectedJobs = jobs.filter(job => job.status === "Rejected").length;
+  const selectedJobs = jobs.filter(job => job.status === "Selected").length;
+
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
-      <div className="max-w-4xl mx-auto space-y-6">
+
+    <SidebarProvider>
+
+      <AppSidebar />
+
+      <main className="flex-1 bg-gray-100 p-8 min-h-screen">
+
+        <SidebarTrigger className={"cursor-pointer"} />
 
         <Header />
-        <JobForm
-          onAddJob={addJobs}
-          onUpdateJob={updateJob}
-          editJobs={editJobs}
-          onClearEdit={clearEdit}
-        />
+
+        <div className="flex text-center items-center justify-start gap-2">
+
+          <StatCard title="Total" value={totalJobs} />
+          <StatCard title="Applied" value={appliedJobs} />
+          <StatCard title="Interview" value={interviewJobs} />
+          <StatCard title="Rejected" value={rejectedJobs} />
+          <StatCard title="Selected" value={selectedJobs} />
+
+        </div>
+
+        <JobForm onAddJob={addJobs} onUpdateJob={updateJob} editJobs={editJobs} onClearEdit={clearEdit} />
 
         <div className="flex items-center gap-3">
+
           <label className="font-medium">Filter Jobs:</label>
-          <select
-            className="border rounded px-3 py-2"
-            value={filterStatus}
-            onChange={(e) => setFilterStatus(e.target.value)}
-          >
+
+          <select className="border rounded px-3 py-2" value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)} >
+
             <option value="all">All</option>
             <option value="Applied">Applied</option>
             <option value="Interview">Interview</option>
             <option value="Rejected">Rejected</option>
             <option value="Selected">Selected</option>
+
           </select>
         </div>
 
-        <JobList
-          jobs={filterJobs()}
-          onDeleteJob={deleteJob}
-          handleEdit={handleEdit}
-        />
+        <JobList jobs={filterJobs()} onDeleteJob={deleteJob} handleEdit={handleEdit} />
 
-      </div>
-    </div>
+      </main>
+
+    </SidebarProvider>
   )
 }
 
